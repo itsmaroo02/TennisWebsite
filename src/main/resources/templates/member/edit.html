@@ -84,6 +84,29 @@
 
             </div>
 
+            <!-- Member Status -->
+            <div class="form-group">
+
+                <label>Member Status</label>
+
+                <div class="status-options">
+                    <label>
+                        <input type="radio"
+                        th:field="*{memberStatus}"
+                        value="ACTIVE">
+                        Active
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               th:field="*{memberStatus}"
+                               value="INACTIVE">
+                        Inactive
+                    </label>
+                </div>
+
+            </div>
+
             <!-- Actions -->
             <div class="form-actions">
 

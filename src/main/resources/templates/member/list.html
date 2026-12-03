@@ -40,6 +40,18 @@
 
     </div>
 
+    <div th:if="${successMessage}"
+         class = "success-message">
+        <i class="fa-regular fa-circle-check">  </i>
+        <span th:text="${successMessage}"></span>
+    </div>
+
+    <div th:if="${errorMessage}"
+         class = "error-message">
+        <i class="fa-regular fa-circle-xmark">  </i>
+        <span th:text="${errorMessage}"></span>
+    </div>
+
     <div class="card">
         <div class="table-wrapper">
 
@@ -49,6 +61,7 @@
                     <th>ID</th>
                     <th>Member Name</th>
                     <th>Member Email</th>
+                    <th>Status</th>
                     <th>Actions</th>
                 </tr>
                 </thead>
@@ -68,6 +81,13 @@
                     </td>
 
                     <td>
+                        <span th:text="${member.memberStatus}"
+                            th:classappend="${member.memberStatus == T(ie.dbs.tennisclubsite.member.MemberStatus).ACTIVE} ? ' status-active ' : ' status-inactive ' "
+                            class="status-badge">
+                        </span>
+                    </td>
+
+                    <td>
                         <div class="actions">
 
                             <a class="btn btn-edit"
@@ -77,8 +97,8 @@
 
                             <form
                                     th:action="@{/members/{id}/delete(id=${member.memberID})}"
-                                    method="post">
-
+                                    method="post"
+                                    class="delete-form">
 
                                 <button type="submit" class="btn btn-delete">
                                     <i class="fa-solid fa-user-minus"></i>
@@ -92,7 +112,7 @@
                 </tr>
 
                 <tr th:if="${#lists.isEmpty(members)}">
-                    <td colspan="4" class="empty-state">
+                    <td colspan="5" class="empty-state">
                         No members found.
                         Add your first member to get started.
                     </td>
@@ -104,11 +124,70 @@
         </div>
     </div>
 
+    <!-- Delete Confirmation -->
+    <dialog id="deletePopup" class="delete-popup">
+
+        <div class="delete-popup-content">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <h2>Confirm Member Deletion</h2>
+            <p>
+                Are you sure you want to delete this member?
+
+                This action cannot be undone.
+            </p>
+            <div class="popup-actions">
+                <button type="button"
+                        id="cancelDelete"
+                        class="btn btn-secondary">
+                    Cancel
+                </button>
+                <button type="button"
+                        id="confirmDelete"
+                        class="btn btn-delete">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </dialog>
+
     <div class="footer">
         Advanced Web Development - Tennis Club Website
     </div>
 
 </div>
 
+<!-- Deletion Confirmation -->
+<script>
+
+    let deleteForm = null;
+
+    const deletePopup = document.getElementById("deletePopup");
+    const cancelDelete = document.getElementById("cancelDelete");
+    const confirmDelete = document.getElementById("confirmDelete");
+
+    // Opens Deletion Popul
+    document.querySelectorAll(".delete-form").forEach(form => {
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            deleteForm = this;
+            deletePopup.showModal();
+        });
+    });
+
+    //Cancel Deletion
+    cancelDelete.addEventListener("click", function() {
+        deletePopup.close();
+        deleteForm = null;
+    });
+
+
+    // Confirm Deletion
+    confirmDelete.addEventListener("click", function() {
+        if (deleteForm) {
+            deleteForm.submit();
+        }
+    });
+
+</script>
 </body>
 </html>

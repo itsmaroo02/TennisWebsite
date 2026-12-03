@@ -1,21 +1,22 @@
 package ie.dbs.tennisclubsite.member;
 
-import ie.dbs.tennisclubsite.court.Court;
-import ie.dbs.tennisclubsite.court.CourtRepository;
-import ie.dbs.tennisclubsite.booking.Booking;
 import ie.dbs.tennisclubsite.booking.BookingRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
-
 @Service
 public class MemberService {
 
     private final MemberRepository memberRepository;
+    private final BookingRepository bookingRepository;
 
-    public MemberService(MemberRepository memberRepository) {
+    public MemberService(
+            MemberRepository memberRepository,
+            BookingRepository bookingRepository)
+    {
         this.memberRepository = memberRepository;
+        this.bookingRepository = bookingRepository;
     }
 
     @Transactional(readOnly = true)
@@ -43,7 +44,7 @@ public class MemberService {
 
     }
 
-    //*** Handles updating an existing booking ***//
+    //*** Handles updating an existing member ***//
     @Transactional
     public Member updateMember(Long id, MemberForm form) {
 
@@ -57,20 +58,29 @@ public class MemberService {
 
         member.setMemberName(form.getMemberName());
         member.setMemberEmail(form.getMemberEmail());
+        member.setMemberStatus(form.getMemberStatus());
 
         return memberRepository.save(member);
 
     }
 
-    //*** Handles the deletion of a booking ***//
+    //*** Handles the deletion of a member ***//
     @Transactional
     public boolean deleteMember(Long id) {
 
-        if (!memberRepository.existsById(id)) {
+        Member member = memberRepository
+                .findById(id)
+                .orElse(null);
+
+        if (member == null) {
             return false;
         }
 
-        memberRepository.deleteById(id);
+        if (bookingRepository.existsByMember(member)) {
+            return false;
+        }
+
+        memberRepository.delete(member);
 
         return true;
     }

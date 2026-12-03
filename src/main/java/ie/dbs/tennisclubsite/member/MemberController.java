@@ -2,9 +2,11 @@ package ie.dbs.tennisclubsite.member;
 
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
+import org.springframework.stereotype.Repository;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 // Tells spring this class handles website requests
@@ -76,7 +78,8 @@ public class MemberController {
         MemberForm memberForm =
                 new MemberForm(
                         member.getMemberName(),
-                        member.getMemberEmail()
+                        member.getMemberEmail(),
+                        member.getMemberStatus()
                 );
 
         model.addAttribute(
@@ -126,9 +129,24 @@ public class MemberController {
     //*** Handles POST requests to delete a specific member ***//
     @PostMapping("/{id}/delete")
     public String deleteMember(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
 
-        memberService.deleteMember(id);
+        boolean deleted = memberService.deleteMember(id);
+
+        if (!deleted) {
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "This member cannot be deleted because they have existing bookings."
+            );
+
+        }
+        else {
+            redirectAttributes.addFlashAttribute(
+                    "successMessage",
+                    "Member deleted successfully."
+            );
+        }
 
         return "redirect:/members";
     }

@@ -1,5 +1,6 @@
 package ie.dbs.tennisclubsite.booking;
 
+import ie.dbs.tennisclubsite.member.Member;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -16,6 +17,8 @@ public interface BookingRepository
     List<Booking> findByBookingTypeContainingIgnoreCase(
             String bookingType
     );
+
+    boolean existsByMember(Member member);
 
     }
 
