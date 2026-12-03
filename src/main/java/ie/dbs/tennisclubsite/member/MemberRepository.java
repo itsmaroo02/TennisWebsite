@@ -12,4 +12,8 @@ public interface MemberRepository
             String memberName
     );
 
+    List<Member> findByMemberStatusOrderByMemberIDDesc(MemberStatus memberStatus);
+
+    List<Member> findAllByOrderByMemberIDDesc();
+
 }

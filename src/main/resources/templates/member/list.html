@@ -40,6 +40,30 @@
 
     </div>
 
+    <!-- Member Status Filter -->
+    <div class="member-filter">
+
+        <span class="filter-label">Filter members:</span>
+
+        <div class="filter-options">
+            <a th:href="@{/members}"
+               th:classappend="${selectedStatus == 'ALL'} ? ' filter-selected' : ''">
+                All
+            </a>
+
+            <a th:href="@{/members(status='ACTIVE')}"
+               th:classappend="${selectedStatus == 'ACTIVE'} ? ' filter-selected' : ''">
+                Active
+            </a>
+
+            <a th:href="@{/members(status='INACTIVE')}"
+               th:classappend="${selectedStatus == 'INACTIVE'} ? ' filter-selected' : ''">
+                Inactive
+            </a>
+        </div>
+
+    </div>
+
     <div th:if="${successMessage}"
          class = "success-message">
         <i class="fa-regular fa-circle-check">  </i>

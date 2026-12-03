@@ -31,6 +31,17 @@ public class MemberService {
                 .orElse(null);
     }
 
+    //*** Get members filtered by status ***//
+    @Transactional(readOnly = true)
+    public List<Member> getMembersByStatus(MemberStatus status) {
+        if (status == null) {
+            return memberRepository.findAllByOrderByMemberIDDesc();
+        }
+
+        return memberRepository.findByMemberStatusOrderByMemberIDDesc(status);
+
+    }
+
     //*** Handles the creation of a new member ***//
     @Transactional
     public Member createMember(MemberForm form) {

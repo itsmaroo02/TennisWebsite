@@ -422,6 +422,45 @@ tbody tr:hover {
     cursor: pointer;
 }
 
+/* Member Status Filter */
+
+.member-filter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-label {
+    font-weight: 600;
+}
+
+.filter-options {
+    display: flex;
+    background: #F6F0D7;
+    padding: 4px;
+    border-radius: 25px;
+    gap: 4px;
+}
+
+.filter-options a {
+    text-decoration: none;
+    color: #4F5E39;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.filter-options a:hover {
+    background: #E5EAD9;
+}
+
+.filter-options a.filter-selected {
+    background: #5F6F45;
+    color: white;
+}
 
 /* Error and Success Messages */
 

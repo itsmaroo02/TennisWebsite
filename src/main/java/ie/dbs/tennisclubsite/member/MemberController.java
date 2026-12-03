@@ -2,6 +2,7 @@ package ie.dbs.tennisclubsite.member;
 
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
+import org.springframework.util.StringUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -22,11 +23,18 @@ public class MemberController {
 
     //*** Handles GET requests to /members ***//
     @GetMapping
-    public String listMembers(Model model) {
+    public String listMembers(
+            @RequestParam(required = false) MemberStatus status,
+            Model model) {
 
         model.addAttribute(
                 "members",
-                memberService.getMembers()
+                memberService.getMembersByStatus(status)
+        );
+
+        model.addAttribute(
+                "selectedStatus",
+                status == null ? "ALL" : status.name()
         );
 
         return "member/list";
