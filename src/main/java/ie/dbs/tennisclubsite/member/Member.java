@@ -16,6 +16,10 @@ public class Member {
     @Column(nullable = false)
     private String memberEmail;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private MemberStatus memberStatus = MemberStatus.ACTIVE;
+
     public Member() {
     }
 
@@ -54,4 +58,7 @@ public class Member {
 
     public void setMemberEmail(String memberEmail) { this.memberEmail = memberEmail; }
 
+    public MemberStatus getMemberStatus() { return memberStatus; }
+
+    public void setMemberStatus(MemberStatus memberStatus) { this.memberStatus = memberStatus; }
 }
