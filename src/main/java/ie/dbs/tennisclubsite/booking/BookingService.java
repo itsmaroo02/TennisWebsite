@@ -45,6 +45,30 @@ public class BookingService {
                 .orElse(null);
     }
 
+    //*** Get filtered bookings ***//
+    @Transactional(readOnly = true)
+    public List<Booking> getFilteredBookings(String filter) {
+
+        LocalDate today = LocalDate.now();
+        LocalTime currentTime = LocalTime.now();
+
+        if ("PAST".equalsIgnoreCase(filter)) {
+            return bookingRepository
+                    .findByDateLessThanOrDateEqualsAndTimeLessThanOrderByDateDescTimeDesc(
+                            today, today, currentTime
+                    );
+        }
+
+        if ("ALL".equalsIgnoreCase(filter)) {
+            return bookingRepository.findAllByOrderByDateDescTimeDesc();
+        }
+
+        return bookingRepository
+                .findByDateGreaterThanOrDateEqualsAndTimeGreaterThanEqualOrderByDateAscTimeAsc(
+                        today, today, currentTime
+                );
+    }
+
     //*** Handles the creation of a new booking ***//
     @Transactional
     public Booking createBooking(BookingForm form) {

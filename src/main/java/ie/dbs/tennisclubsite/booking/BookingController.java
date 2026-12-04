@@ -10,6 +10,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Locale;
 
 //*** Handles requests for viewing, creating, editing, and deleting bookings ***//
 
@@ -40,11 +41,18 @@ public class BookingController {
 
     //*** Handles GET requests to /bookings ***//
     @GetMapping
-    public String listBookings(Model model) {
+    public String listBookings(
+            @RequestParam(defaultValue = "UPCOMING") String filter,
+            Model model) {
 
         model.addAttribute(
                 "bookings",
-                bookingService.getBookings()
+                bookingService.getFilteredBookings(filter)
+        );
+
+        model.addAttribute(
+                "selectedFilter",
+                filter.toUpperCase()
         );
 
         return "booking/list"; // returns booking/list.html

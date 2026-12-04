@@ -42,7 +42,32 @@ awesome/6.7.2/css/all.min.css">
 
     </div>
 
+    <!-- booking filters -->
+    <div class="booking-filter">
+
+        <span class="filter-label">Filter Bookings:</span>
+
+        <div class="filter-options">
+
+            <a th:href="@{/bookings(filter='UPCOMING')}"
+               th:classappend="${selectedFilter == 'UPCOMING'} ? ' filter-selected ' : ''">
+                Upcoming
+            </a>
+
+            <a th:href="@{/bookings(filter='PAST')}"
+               th:classappend="${selectedFilter == 'PAST'} ? ' filter-selected ' : ''">
+                Past
+            </a>
+
+            <a th:href="@{/bookings(filter='ALL')}"
+               th:classappend="${selectedFilter == 'ALL'} ? ' filter-selected ' : ''">
+                All
+            </a>
+        </div>
+    </div>
+
     <div class="card">
+
         <div class="table-wrapper">
 
             <table>

@@ -424,7 +424,8 @@ tbody tr:hover {
 
 /* Member Status Filter */
 
-.member-filter {
+.member-filter,
+.booking-filter {
     display: flex;
     align-items: center;
     gap: 15px;

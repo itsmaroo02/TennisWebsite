@@ -2,11 +2,8 @@ package ie.dbs.tennisclubsite.booking;
 
 import ie.dbs.tennisclubsite.member.Member;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.List;
 
 //*** Communicates with database and retrieves booking records ***//
@@ -20,5 +17,22 @@ public interface BookingRepository
 
     boolean existsByMember(Member member);
 
-    }
+    // Find upcoming bookings
+    List<Booking> findByDateGreaterThanOrDateEqualsAndTimeGreaterThanEqualOrderByDateAscTimeAsc(
+            LocalDate today,
+            LocalDate sameDay,
+            LocalTime currentTime
+    );
+
+    // Find past bookings
+    List<Booking> findByDateLessThanOrDateEqualsAndTimeLessThanOrderByDateDescTimeDesc(
+            LocalDate today,
+            LocalDate sameDay,
+            LocalTime currentTime
+    );
+
+    // Find all bookings in order by date and time
+    List<Booking> findAllByOrderByDateDescTimeDesc();
+
+}
 
