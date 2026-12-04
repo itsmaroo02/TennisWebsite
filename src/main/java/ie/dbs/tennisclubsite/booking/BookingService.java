@@ -128,11 +128,26 @@ public class BookingService {
     //*** Handles the deletion of a booking ***//
     @Transactional
     public boolean deleteBooking(Long id) {
-        if (!bookingRepository.existsById(id)) {
+
+        Booking booking = bookingRepository.findById(id).orElse(null);
+
+        if (booking == null) {
             return false;
         }
 
-        bookingRepository.deleteById(id);
+        LocalDate today = LocalDate.now();
+        LocalTime currentTime = LocalTime.now();
+
+        boolean isPast =
+                booking.getDate().isBefore(today) ||
+                        (booking.getDate().isEqual(today) &&
+                                booking.getTime().isBefore(currentTime));
+
+        if (isPast) {
+            return false;
+        }
+
+        bookingRepository.delete(booking);
 
         return true;
     }

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 import java.util.Locale;
@@ -259,9 +260,23 @@ public class BookingController {
     //*** Handles POST requests to delete a specific booking ***//
     @PostMapping("/{id}/delete")
     public String deleteBooking(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
 
-        bookingService.deleteBooking(id);
+        boolean deleted = bookingService.deleteBooking(id);
+
+        if (deleted) {
+            redirectAttributes.addFlashAttribute(
+                    "successMessage",
+                    "Booking deleted successfully!"
+            );
+        }
+        else {
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "Past bookings cannot be deleted."
+            );
+        }
 
         return "redirect:/bookings";
     }

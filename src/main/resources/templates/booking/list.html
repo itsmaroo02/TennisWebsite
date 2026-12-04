@@ -66,6 +66,18 @@ awesome/6.7.2/css/all.min.css">
         </div>
     </div>
 
+    <div th:if="${successMessage}"
+         class= "success-message">
+        <i class="fa-regular fa-circle-check">  </i>
+        <span th:text="${successMessage}"></span>
+    </div>
+
+    <div th:if="${errorMessage}"
+         class= "error-message">
+        <i class="fa-regular fa-circle-xmark">  </i>
+        <span th:text="${errorMessage}"></span>
+    </div>
+
     <div class="card">
 
         <div class="table-wrapper">
@@ -127,8 +139,8 @@ awesome/6.7.2/css/all.min.css">
 
                             <form
                                     th:action="@{/bookings/{id}/delete(id=${booking.bookingID})}"
-                                    method="post">
-
+                                    method="post"
+                                    class="delete-form">
 
                                 <button type="submit" class="btn btn-delete">
                                     <i class="fa-solid fa-trash-can"></i>
@@ -154,11 +166,71 @@ awesome/6.7.2/css/all.min.css">
         </div>
     </div>
 
+    <!-- Delete Confirmation -->
+    <dialog id="deletePopup" class="delete-popup">
+
+        <div class="delete-popup-content">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <h2>Confirm Booking Deletion</h2>
+            <p>
+                Are you sure you want to delete this booking?
+
+                This action cannot be undone.
+            </p>
+            <div class="popup-actions">
+                <button type="button"
+                        id="cancelDelete"
+                        class="btn btn-secondary">
+                    Cancel
+                </button>
+                <button type="button"
+                        id="confirmDelete"
+                        class="btn btn-delete">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </dialog>
+
     <div class="footer">
         Advanced Web Development - Tennis Club Website
     </div>
 
 </div>
+
+<!-- Deletion Confirmation -->
+<script>
+
+    let deleteForm = null;
+
+    const deletePopup = document.getElementById("deletePopup");
+    const cancelDelete = document.getElementById("cancelDelete");
+    const confirmDelete = document.getElementById("confirmDelete");
+
+    // Opens Deletion Popul
+    document.querySelectorAll(".delete-form").forEach(form => {
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            deleteForm = this;
+            deletePopup.showModal();
+        });
+    });
+
+    //Cancel Deletion
+    cancelDelete.addEventListener("click", function() {
+        deletePopup.close();
+        deleteForm = null;
+    });
+
+
+    // Confirm Deletion
+    confirmDelete.addEventListener("click", function() {
+        if (deleteForm) {
+            deleteForm.submit();
+        }
+    });
+
+</script>
 
 </body>
 </html>
