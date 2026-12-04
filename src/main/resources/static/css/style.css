@@ -533,6 +533,42 @@ tbody tr:hover {
     gap: 12px;
 }
 
+/* Players Dropdown */
+.player-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.player-dropdown summary {
+    cursor: pointer;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+}
+
+.player-dropdown-options {
+    margin-top: 5px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.player-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.player-option input {
+    width: auto;
+}
+
 /* Footer */
 
 .footer {

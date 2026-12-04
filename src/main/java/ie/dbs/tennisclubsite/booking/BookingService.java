@@ -88,9 +88,72 @@ public class BookingService {
             return null;
         }
 
+        List<Member> players = new ArrayList<>();
+
+        for (Long playerId : form.getPlayerIds()) {
+
+            Member player = memberRepository.findById(playerId).orElse(null);
+
+            if (player == null) {
+                return null;
+            }
+
+            if (!players.contains(player)) {
+                players.add(player);
+            }
+        }
+
+        if (!players.contains(member)) {
+            players.add(member);
+        }
+
+        int totalPlayers = players.size();
+
+        if ("Match".equals(form.getBookingType())) {
+
+            if (form.getMatchType() == null || form.getMatchType().isBlank()) {
+                return null;
+            }
+
+            if ("Singles".equals(form.getMatchType()) && totalPlayers != 2) {
+                return null;
+            }
+
+            if (("Doubles".equals(form.getMatchType()) ||
+                    "Mixed Doubles".equals(form.getMatchType())) && totalPlayers != 4) {
+                return null;
+            }
+
+            if ("Mixed Doubles".equals(form.getMatchType())) {
+
+                long malePlayers = players.stream()
+                        .filter(player -> "Male".equals(player.getGender()))
+                                .count();
+
+                long femalePlayers = players.stream()
+                        .filter(player -> "Female".equals(player.getGender()))
+                        .count();
+
+
+                if (malePlayers != 2 || femalePlayers != 2) {
+                    return null;
+                }
+            }
+        }
+        else if ("Practice".equals(form.getBookingType())) {
+
+            if (totalPlayers > 4) {
+                return null;
+            }
+        }
+
         Booking booking = new Booking(
                 form.getBookingType(), form.getDate(), form.getTime(), court, member
         );
+
+        booking.setMatchType(form.getMatchType());
+
+        booking.setPlayers(players);
 
         return bookingRepository.save(booking);
     }
@@ -116,11 +179,73 @@ public class BookingService {
             return null;
         }
 
+        List<Member> players = new ArrayList<>();
+
+        for (Long playerId : form.getPlayerIds()) {
+            Member player = memberRepository.findById(playerId).orElse(null);
+
+
+            if (player == null) {
+                return null;
+            }
+
+            if (!players.contains(player)) {
+                players.add(player);
+            }
+        }
+
+        if (!players.contains(member)) {
+            players.add(member);
+        }
+
+        int totalPlayers = players.size();
+
+        if ("Match".equals(form.getBookingType())) {
+
+            if (form.getMatchType() == null || form.getMatchType().isBlank()) {
+                return null;
+            }
+
+            if ("Singles".equals(form.getMatchType()) && totalPlayers != 2) {
+                return null;
+            }
+
+            if (("Doubles".equals(form.getMatchType()) ||
+                    "Mixed Doubles".equals(form.getMatchType())) && totalPlayers != 4) {
+                return null;
+            }
+
+            if ("Mixed Doubles".equals(form.getMatchType())) {
+
+                long malePlayers = players.stream()
+                        .filter(player -> "Male".equals(player.getGender()))
+                        .count();
+
+                long femalePlayers = players.stream()
+                        .filter(player -> "Female".equals(player.getGender()))
+                        .count();
+
+
+                if (malePlayers != 2 || femalePlayers != 2) {
+                    return null;
+                }
+            }
+        }
+        else if ("Practice".equals(form.getBookingType())) {
+
+            if (totalPlayers > 4) {
+                return null;
+            }
+        }
+
         booking.setBookingType(form.getBookingType());
+        booking.setMatchType(form.getMatchType());
         booking.setDate(form.getDate());
         booking.setTime(form.getTime());
         booking.setCourtID(court);
         booking.setMemberID(member);
+
+        booking.setPlayers(players);
 
         return bookingRepository.save(booking);
     }

@@ -91,6 +91,7 @@ awesome/6.7.2/css/all.min.css">
                     <th>Time</th>
                     <th>Court</th>
                     <th>Member</th>
+                    <th>Players</th>
                     <th>Actions</th>
                 </tr>
                 </thead>
@@ -128,6 +129,11 @@ awesome/6.7.2/css/all.min.css">
                             ? booking.memberID.memberName
                             : 'Not assigned'}">
                     </td>
+                    <td>
+                        <span th:each="player, status : ${booking.players}">
+                            <span th:text="${player.memberName}"></span><span th:if="${!status.last}">, </span>
+                        </span>
+                    </td>
 
                     <td>
                         <div class="actions">
@@ -154,7 +160,7 @@ awesome/6.7.2/css/all.min.css">
                 </tr>
 
                 <tr th:if="${#lists.isEmpty(bookings)}">
-                    <td colspan="7" class="empty-state">
+                    <td colspan="8" class="empty-state">
                         No bookings found.
                         Add your first booking to get started.
                     </td>

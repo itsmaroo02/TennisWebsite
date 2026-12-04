@@ -6,6 +6,8 @@ import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import org.springframework.format.annotation.DateTimeFormat;
+import java.util.List;
+import java.util.ArrayList;
 
 //*** Holds user info when creating / editing a booking ***//
 // Basically a container for the information on the HTML form
@@ -16,6 +18,8 @@ public class BookingForm {
                 message = "Please choose whether this is a match or practice!"
         )
         private String bookingType;
+
+        private String matchType;
 
         @NotNull(message = "Please choose a date!")
         @FutureOrPresent(message = "Date cannot be in the past!")
@@ -35,6 +39,8 @@ public class BookingForm {
                 message = "A member must be selected for the booking receipt!"
         )
         private Long memberId;
+
+        private List<Long> playerIds = new ArrayList<>();
 
         public BookingForm() {}
 
@@ -65,4 +71,12 @@ public class BookingForm {
         public Long getMemberId() { return memberId; }
 
         public void setMemberId(Long memberId) { this.memberId = memberId; }
+
+        public List<Long> getPlayerIds() { return playerIds; }
+
+        public void setPlayerIds(List<Long> playerIds) { this.playerIds = playerIds; }
+
+        public String getMatchType() { return matchType; }
+
+        public void setMatchType(String matchType) { this.matchType = matchType; }
 }

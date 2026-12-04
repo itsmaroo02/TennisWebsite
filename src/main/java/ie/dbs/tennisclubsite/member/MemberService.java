@@ -51,6 +51,8 @@ public class MemberService {
                 form.getMemberEmail()
         );
 
+        member.setGender(form.getGender());
+
         return memberRepository.save(member);
 
     }
@@ -70,6 +72,7 @@ public class MemberService {
         member.setMemberName(form.getMemberName());
         member.setMemberEmail(form.getMemberEmail());
         member.setMemberStatus(form.getMemberStatus());
+        member.setGender(form.getGender());
 
         return memberRepository.save(member);
 

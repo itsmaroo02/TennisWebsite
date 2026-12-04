@@ -3,7 +3,8 @@ package ie.dbs.tennisclubsite.booking;
 import ie.dbs.tennisclubsite.court.Court;
 import ie.dbs.tennisclubsite.member.Member;
 import jakarta.persistence.*;
-
+import java.util.List;
+import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -21,6 +22,8 @@ public class Booking {
     @Column(nullable = false)
     private String bookingType;
 
+    private String matchType;
+
     @Column(nullable = false)
     private LocalDate date;
 
@@ -34,6 +37,14 @@ public class Booking {
     @ManyToOne
     @JoinColumn(name = "member_memberID", nullable = false)
     private Member member;
+
+    @ManyToMany
+    @JoinTable(
+            name = "booking_players",
+            joinColumns = @JoinColumn(name = "booking_id"),
+            inverseJoinColumns = @JoinColumn(name = "member_id")
+    )
+    private List<Member> players = new ArrayList<>();
 
     public Booking(){
 
@@ -74,5 +85,13 @@ public class Booking {
     public void setMemberID(Member memberID) {
         this.member = memberID;
     }
+
+    public List<Member> getPlayers () { return players; }
+
+    public void setPlayers(List<Member> players) { this.players = players; }
+
+    public String getMatchType() { return matchType; }
+
+    public void setMatchType(String matchType) { this.matchType = matchType; }
 
 }

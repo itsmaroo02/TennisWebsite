@@ -40,6 +40,17 @@ awesome/6.7.2/css/all.min.css">
               th:object="${bookingForm}"
               method="post">
 
+            <div th:if="${#fields.hasGlobalErrors()}"
+                 class="error-message">
+
+                <i class="fa-regular fa-circle-xmark"></i>
+
+                <span th:each="error : ${#fields.globalErrors()}"
+                      th:text="${error}">
+                </span>
+
+            </div>
+
             <!-- Booking Type -->
             <div class="form-group">
 
@@ -64,6 +75,95 @@ awesome/6.7.2/css/all.min.css">
                 <div class="field-error"
                      th:if="${#fields.hasErrors('bookingType')}"
                      th:errors="*{bookingType}">
+                </div>
+
+            </div>
+
+            <!-- Match Type -->
+            <div class="form-group" id="matchTypeGroup" style="display: none;">
+
+                <label for="matchType">Match Type</label>
+
+                <select id="matchType" th:field="*{matchType}">
+                    <option value="">Select match type</option>
+                    <option value="Singles">Singles</option>
+                    <option value="Doubles">Doubles</option>
+                    <option value="Mixed Doubles">Mixed Doubles</option>
+                </select>
+
+                <div class="field-hint">
+                    Select the format for this match.
+                </div>
+
+            </div>
+
+            <!-- Member -->
+            <div class="form-group">
+
+                <label for="memberId">Member</label>
+
+                <select
+                        id="memberId"
+                        th:field="*{memberId}"
+                        th:classappend="${#fields.hasErrors('memberId')} ? 'input-error'">
+
+                    <option value="">
+                        Select a member
+                    </option>
+
+                    <option
+                            th:each="member : ${members}"
+                            th:value="${member.memberID}"
+                            th:text="${member.memberName}">
+                    </option>
+
+                </select>
+
+                <div class="field-hint">
+                    Select a member for this booking.
+                </div>
+
+                <div
+                        class="field-error"
+                        th:if="${#fields.hasErrors('memberId')}"
+                        th:errors="*{memberId}">
+                </div>
+
+            </div>
+
+            <!-- Players -->
+            <div class="form-group" id="playersGroup" style="display: none;">
+
+                <label>Players</label>
+
+               <details class="player-dropdown">
+
+                   <summary>Select players</summary>
+
+                   <div class="player-dropdown-options">
+
+                       <label
+                           th:each="member: ${members}"
+                           class="player-option"
+                           th:attr="data-member-id=${member.memberID}">
+
+                           <input
+                               type="checkbox"
+                               name="playerIds"
+                               th:value="${member.memberID}"
+                               th:checked="${bookingForm.playerIds != null and bookingForm.playerIds.contains(member.memberID)}">
+
+                           <span th:text="${member.memberName}"></span>
+
+                       </label>
+
+                   </div>
+
+               </details>
+
+                <div class="field-hint">
+                    Select the other members participating in this booking.
+                    The booking member will be included automatically.
                 </div>
 
             </div>
@@ -164,40 +264,6 @@ awesome/6.7.2/css/all.min.css">
 
             </div>
 
-            <!-- Member -->
-            <div class="form-group">
-
-                <label for="memberId">Member</label>
-
-                <select
-                        id="memberId"
-                        th:field="*{memberId}"
-                        th:classappend="${#fields.hasErrors('memberId')} ? 'input-error'">
-
-                    <option value="">
-                        Select a member
-                    </option>
-
-                    <option
-                            th:each="member : ${members}"
-                            th:value="${member.memberID}"
-                            th:text="${member.memberName}">
-                    </option>
-
-                </select>
-
-                <div class="field-hint">
-                    Select a member for this booking.
-                </div>
-
-                <div
-                        class="field-error"
-                        th:if="${#fields.hasErrors('memberId')}"
-                        th:errors="*{memberId}">
-                </div>
-
-            </div>
-
             <!-- Actions -->
             <div class="form-actions">
 
@@ -222,6 +288,63 @@ awesome/6.7.2/css/all.min.css">
     </div>
 
 </div>
+
+<script>
+
+    // Show booking fields
+
+    const bookingType = document.getElementById("bookingType");
+    const matchTypeGroup = document.getElementById("matchTypeGroup");
+    const playersGroup = document.getElementById("playersGroup");
+
+    function toggleBookingFields() {
+
+        if (bookingType.value == "Match") {
+            matchTypeGroup.style.display = "block";
+            playersGroup.style.display = "block";
+        }
+
+        else if (bookingType.value == "Practice") {
+            matchTypeGroup.style.display = "none";
+            playersGroup.style.display = "block";
+        }
+
+        else {
+            matchTypeGroup.style.display = "none";
+            playersGroup.style.display = "none";
+        }
+    }
+
+    bookingType.addEventListener("change", toggleBookingFields);
+
+    toggleBookingFields();
+
+    // Take out booking owner from players dropdown
+
+    const memberId = document.getElementById("memberId");
+    const playerOptions = document.querySelectorAll(".player-option");
+
+    function updatePlayerOptions() {
+
+        playerOptions.forEach(option => {
+
+            const checkbox = option.querySelector("input");
+            const selectedMember = option.dataset.memberId == memberId.value;
+
+            option.style.display = selectedMember ? "none" : "flex";
+
+            if (selectedMember) {
+                checkbox.checked = false;
+            }
+
+        });
+
+    }
+
+    memberId.addEventListener("change", updatePlayerOptions);
+    updatePlayerOptions();
+
+</script>
 
 </body>
 </html>

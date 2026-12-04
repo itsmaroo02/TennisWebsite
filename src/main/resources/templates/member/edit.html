@@ -107,6 +107,36 @@
 
             </div>
 
+            <!-- Member Gender -->
+            <div class="form-group">
+
+                <label>Gender</label>
+
+                <div class="status-options">
+
+                    <label>
+                        <input type="radio"
+                               th:field="*{gender}"
+                               value="Male">
+                        Male
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               th:field="*{gender}"
+                               value="Female">
+                        Female
+                    </label>
+
+                </div>
+
+                <div class="field-hint">
+                    Optional field.
+                    Used for Mixed Doubles booking requirements.
+                </div>
+
+            </div>
+
             <!-- Actions -->
             <div class="form-actions">
 

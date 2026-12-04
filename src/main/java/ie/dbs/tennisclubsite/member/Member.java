@@ -16,6 +16,9 @@ public class Member {
     @Column(nullable = false)
     private String memberEmail;
 
+    @Column
+    private String gender;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private MemberStatus memberStatus = MemberStatus.ACTIVE;
@@ -61,4 +64,9 @@ public class Member {
     public MemberStatus getMemberStatus() { return memberStatus; }
 
     public void setMemberStatus(MemberStatus memberStatus) { this.memberStatus = memberStatus; }
+
+    public String getGender() { return gender; }
+
+    public void setGender(String gender) { this.gender = gender; }
+
 }

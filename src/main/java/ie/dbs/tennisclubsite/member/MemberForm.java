@@ -13,6 +13,8 @@ public class MemberForm {
     @Email(message = "Please enter a valid email address!")
     private String memberEmail;
 
+    private String gender;
+
     private MemberStatus memberStatus = MemberStatus.ACTIVE;
 
     public MemberForm() {}
@@ -34,4 +36,9 @@ public class MemberForm {
     public MemberStatus getMemberStatus() { return memberStatus; }
 
     public void setMemberStatus(MemberStatus memberStatus) { this.memberStatus = memberStatus; }
+
+    public String getGender() { return gender; }
+
+    public void setGender(String gender) { this.gender = gender; }
+
 }

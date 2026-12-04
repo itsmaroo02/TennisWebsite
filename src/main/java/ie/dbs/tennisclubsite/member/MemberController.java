@@ -90,6 +90,8 @@ public class MemberController {
                         member.getMemberStatus()
                 );
 
+        memberForm.setGender(member.getGender());
+
         model.addAttribute(
                 "memberForm",
                 memberForm

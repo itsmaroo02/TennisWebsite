@@ -3,6 +3,7 @@ package ie.dbs.tennisclubsite.booking;
 import ie.dbs.tennisclubsite.court.CourtRepository;
 import ie.dbs.tennisclubsite.member.Member;
 import ie.dbs.tennisclubsite.member.MemberRepository;
+import ie.dbs.tennisclubsite.member.MemberStatus;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -70,7 +71,7 @@ public class BookingController {
 
         model.addAttribute(
                 "members",
-                memberRepository.findAll()
+                memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
         );
 
         model.addAttribute(
@@ -99,7 +100,7 @@ public class BookingController {
 
             model.addAttribute(
                     "members",
-                    memberRepository.findAll()
+                    memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
             );
 
             return "booking/form";
@@ -110,10 +111,9 @@ public class BookingController {
 
         if (savedBooking == null) {
 
-            bindingResult.rejectValue(
-                    "courtId",
-                    "court.invalid",
-                    "The selected court does not exist"
+            bindingResult.reject(
+                    "booking.invalid",
+                    "Booking could not be created, please check your booking details and player requirements."
             );
 
             model.addAttribute(
@@ -121,15 +121,9 @@ public class BookingController {
                     courtRepository.findAll()
             );
 
-            bindingResult.rejectValue(
-                    "memberId",
-                    "member.invalid",
-                    "The selected member does not exist"
-            );
-
             model.addAttribute(
                     "members",
-                    memberRepository.findAll()
+                    memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
             );
 
             return "booking/form";
@@ -164,6 +158,19 @@ public class BookingController {
                                 : null
                 );
 
+        bookingForm.setMatchType(booking.getMatchType());
+
+        Long bookingMemberId = booking.getMemberID() != null
+                ? booking.getMemberID().getMemberID()
+                : null;
+
+        bookingForm.setPlayerIds(
+                booking.getPlayers().stream()
+                        .filter(player -> !player.getMemberID().equals(bookingMemberId))
+                        .map(Member::getMemberID)
+                        .toList()
+        );
+
         //  ? : --> checks a condition and chooses one of two values
 
         model.addAttribute(
@@ -180,7 +187,7 @@ public class BookingController {
 
         model.addAttribute(
                 "members",
-                memberRepository.findAll()
+                memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
         );
 
         return "booking/edit"; // opens booking/edit.html
@@ -207,7 +214,7 @@ public class BookingController {
 
             model.addAttribute(
                     "members",
-                    memberRepository.findAll()
+                    memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
             );
 
             return "booking/edit";
@@ -221,14 +228,9 @@ public class BookingController {
 
         if (updatedBooking == null) {
 
-            if (bookingService.getBookingById(id) == null) {
-                return "redirect:/bookings";
-            }
-
-            bindingResult.rejectValue(
-                    "courtId",
-                    "court.invalid",
-                    "The selected court does not exist!"
+            bindingResult.reject(
+                    "booking.invalid",
+                    "Booking could not be updated, please check your booking details and player requirements."
             );
 
             model.addAttribute("bookingId", id);
@@ -238,17 +240,9 @@ public class BookingController {
                     courtRepository.findAll()
             );
 
-            bindingResult.rejectValue(
-                    "memberId",
-                    "member.invalid",
-                    "The selected member does not exist!"
-            );
-
-            model.addAttribute("bookingId", id);
-
             model.addAttribute(
                     "members",
-                    memberRepository.findAll()
+                    memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
             );
 
             return "booking/edit";
