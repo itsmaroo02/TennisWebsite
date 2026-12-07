@@ -9,12 +9,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ie.dbs.tennisclubsite.coach.Coach;
 import ie.dbs.tennisclubsite.coach.CoachRepository;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 //*** Handles booking logic ***//
 
@@ -31,6 +31,9 @@ public class BookingService {
     private final MemberRepository memberRepository;
     private final CoachRepository coachRepository;
 
+    private static final Logger logger =
+            LoggerFactory.getLogger(BookingService.class);
+
     public BookingService(BookingRepository bookingRepository, CourtRepository courseRepository, MemberRepository memberRepository, CoachRepository coachRepository) {
         this.bookingRepository = bookingRepository;
         this.courtRepository = courseRepository;
@@ -40,22 +43,39 @@ public class BookingService {
 
     @Transactional(readOnly = true)
     public List<Booking> getBookings() {
-        return bookingRepository.findAll();
+
+        logger.debug("Retrieving all Bookings");
+
+        List<Booking> bookings = bookingRepository.findAll();
+
+        logger.info("Retrieved {} Bookings", bookings.size());
+
+        return bookings;
     }
 
     @Transactional(readOnly = true)
     public Booking getBookingById(Long id) {
+
+        logger.debug("Searching for Booking with ID {}", id);
+
         return bookingRepository
                 .findById(id)
-                .orElseThrow(() -> new BookingNotFoundException(id));
+                .orElseThrow(() -> {
+                    logger.warn("Booking with ID {} was not found", id);
+                    return new BookingNotFoundException(id);
+                });
     }
 
     //*** Get filtered bookings ***//
     @Transactional(readOnly = true)
     public List<Booking> getFilteredBookings(String filter) {
 
+        logger.debug("Retrieving bookings with filter {}", filter);
+
         LocalDate today = LocalDate.now();
         LocalTime currentTime = LocalTime.now();
+
+        List<Booking> bookings;
 
         if ("PAST".equalsIgnoreCase(filter)) {
             return bookingRepository
@@ -68,10 +88,17 @@ public class BookingService {
             return bookingRepository.findAllByOrderByDateDescTimeDesc();
         }
 
-        return bookingRepository
-                .findByDateGreaterThanOrDateEqualsAndTimeGreaterThanEqualOrderByDateAscTimeAsc(
-                        today, today, currentTime
-                );
+        else {
+            bookings = bookingRepository
+                    .findByDateGreaterThanOrDateEqualsAndTimeGreaterThanEqualOrderByDateAscTimeAsc(
+                            today, today, currentTime
+                    );
+        }
+
+        logger.info("Retrieved {} {} bookings", bookings.size(), filter);
+
+        return bookings;
+
     }
 
     //*** Handles the creation of a new booking ***//
@@ -180,7 +207,11 @@ public class BookingService {
             booking.setPlayers(players);
             booking.setCoach(coach);
 
-            return bookingRepository.save(booking);
+            Booking savedBooking = bookingRepository.save(booking);
+
+            logger.info("Created new Booking with ID {}", savedBooking.getBookingID());
+
+            return savedBooking;
 
     }
 
@@ -304,6 +335,7 @@ public class BookingService {
         Booking booking = bookingRepository.findById(id).orElse(null);
 
         if (booking == null) {
+            logger.warn("Cannot delete Booking with ID {} because it was not found", id);
             return false;
         }
 
@@ -316,10 +348,13 @@ public class BookingService {
                                 booking.getTime().isBefore(currentTime));
 
         if (isPast) {
+            logger.warn("Cannot delete past Booking with ID {}", id);
             return false;
         }
 
         bookingRepository.delete(booking);
+
+        logger.info("Deleted Booking with ID {}", id);
 
         return true;
     }
