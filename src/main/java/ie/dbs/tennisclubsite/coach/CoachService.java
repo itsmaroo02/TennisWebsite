@@ -1,5 +1,6 @@
 package ie.dbs.tennisclubsite.coach;
 
+import ie.dbs.tennisclubsite.config.CoachNotFoundException;
 import ie.dbs.tennisclubsite.court.Court;
 import ie.dbs.tennisclubsite.court.CourtRepository;
 import ie.dbs.tennisclubsite.booking.Booking;
@@ -26,7 +27,7 @@ public class CoachService {
     public Coach getCoachById(Long id) {
         return coachRepository
                 .findById(id)
-                .orElse(null);
+                .orElseThrow(() -> new CoachNotFoundException(id));
     }
 
     //*** Handles the creation of a new coach ***//
@@ -48,11 +49,7 @@ public class CoachService {
 
         Coach coach = coachRepository
                 .findById(id)
-                .orElse(null);
-
-        if (coach == null) {
-            return null;
-        }
+                .orElseThrow(() -> new CoachNotFoundException(id));
 
         coach.setCoachName(form.getCoachName());
         coach.setCoachEmail(form.getCoachEmail());

@@ -1,5 +1,6 @@
 package ie.dbs.tennisclubsite.booking;
 
+import ie.dbs.tennisclubsite.config.BookingNotFoundException;
 import ie.dbs.tennisclubsite.court.Court;
 import ie.dbs.tennisclubsite.court.CourtRepository;
 import ie.dbs.tennisclubsite.member.Member;
@@ -46,7 +47,7 @@ public class BookingService {
     public Booking getBookingById(Long id) {
         return bookingRepository
                 .findById(id)
-                .orElse(null);
+                .orElseThrow(() -> new BookingNotFoundException(id));
     }
 
     //*** Get filtered bookings ***//

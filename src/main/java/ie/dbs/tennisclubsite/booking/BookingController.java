@@ -162,9 +162,6 @@ public class BookingController {
         Booking booking =
                 bookingService.getBookingById(id);
 
-        if (booking == null) {
-            return "redirect:/bookings";
-        }
 
         BookingForm bookingForm =
                 new BookingForm(

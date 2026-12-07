@@ -1,6 +1,7 @@
 package ie.dbs.tennisclubsite.member;
 
 import ie.dbs.tennisclubsite.booking.BookingRepository;
+import ie.dbs.tennisclubsite.config.MemberNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -28,7 +29,7 @@ public class MemberService {
     public Member getMemberById(Long id) {
         return memberRepository
                 .findById(id)
-                .orElse(null);
+                .orElseThrow(() -> new MemberNotFoundException(id));
     }
 
     //*** Get members filtered by status ***//
@@ -63,11 +64,7 @@ public class MemberService {
 
         Member member = memberRepository
                 .findById(id)
-                .orElse(null);
-
-        if (member == null) {
-            return null;
-        }
+                .orElseThrow(() -> new MemberNotFoundException(id));
 
         member.setMemberName(form.getMemberName());
         member.setMemberEmail(form.getMemberEmail());
