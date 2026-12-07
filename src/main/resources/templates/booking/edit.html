@@ -158,9 +158,38 @@
 
                 </details>
 
+                <div class="selected-players">
+                    <strong>Selected Players: </strong>
+                    <span id="selectedPlayersList">No players selected</span>
+                </div>
+
                 <div class="field-hint">
                     Select the other members participating in this booking.
                     The booking member will be included automatically.
+                </div>
+
+            </div>
+
+            <!-- Coach -->
+
+            <div class="form-group" id="coachGroup" style="display: none;">
+
+                <label for="coachId">Coach</label>
+
+                <select id="coachId" th:field="*{coachId}">
+
+                    <option value="">Select a coach</option>
+
+                    <option
+                            th:each="coach : ${coaches}"
+                            th:value="${coach.coachID}"
+                            th:text="${coach.coachName}">
+                    </option>
+
+                </select>
+
+                <div class="field-hint">
+                    Select the coach for this private session.
                 </div>
 
             </div>
@@ -294,22 +323,33 @@
     const bookingType = document.getElementById("bookingType");
     const matchTypeGroup = document.getElementById("matchTypeGroup");
     const playersGroup = document.getElementById("playersGroup");
+    const coachGroup = document.getElementById("coachGroup");
 
     function toggleBookingFields() {
 
         if (bookingType.value == "Match") {
             matchTypeGroup.style.display = "block";
             playersGroup.style.display = "block";
+            coachGroup.style.display = "none";
         }
 
         else if (bookingType.value == "Practice") {
             matchTypeGroup.style.display = "none";
             playersGroup.style.display = "block";
+            coachGroup.style.display = "none";
+
+        }
+
+        else if (bookingType.value == "Private Session") {
+            matchTypeGroup.style.display = "none";
+            playersGroup.style.display = "none";
+            coachGroup.style.display = "block"
         }
 
         else {
             matchTypeGroup.style.display = "none";
             playersGroup.style.display = "none";
+            coachGroup.style.display = "none";
         }
     }
 
@@ -339,8 +379,41 @@
 
     }
 
-    memberId.addEventListener("change", updatePlayerOptions);
+    // Show selected player names
+
+    const playerCheckboxes = document.querySelectorAll('input[name="playerIds"]');
+    const selectedPlayersList = document.getElementById("selectedPlayersList");
+
+    function updateSelectedPlayers() {
+
+        const selectedNames = [];
+
+        playerCheckboxes.forEach(checkbox => {
+            if (checkbox.checked) {
+                const playerName = checkbox.nextElementSibling.textContent;
+                selectedNames.push(playerName);
+            }
+        });
+
+        if (selectedNames.length > 0) {
+            selectedPlayersList.textContent = selectedNames.join(", ");
+        }
+        else {
+            selectedPlayersList.textContent = "No players selected";
+        }
+    }
+
+    memberId.addEventListener("change", function() {
+        updatePlayerOptions();
+        updateSelectedPlayers();
+    });
+
+    playerCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener("change", updateSelectedPlayers);
+    });
+
     updatePlayerOptions();
+    updateSelectedPlayers();
 
 </script>
 

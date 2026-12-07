@@ -296,6 +296,10 @@ table {
     background: #F6F0D7;
 }
 
+.booking table td.date {
+    white-space: nowrap;
+}
+
 th,
 td {
     padding: 17px 22px;
@@ -567,6 +571,11 @@ tbody tr:hover {
 
 .player-option input {
     width: auto;
+}
+
+.selected-players {
+    margin-top: 12px;
+    margin-bottom: 12px;
 }
 
 /* Footer */

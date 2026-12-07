@@ -1,5 +1,7 @@
 package ie.dbs.tennisclubsite.booking;
 
+import ie.dbs.tennisclubsite.coach.Coach;
+import ie.dbs.tennisclubsite.coach.CoachRepository;
 import ie.dbs.tennisclubsite.court.CourtRepository;
 import ie.dbs.tennisclubsite.member.Member;
 import ie.dbs.tennisclubsite.member.MemberRepository;
@@ -10,6 +12,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import ie.dbs.tennisclubsite.coach.CoachService;
 
 import java.util.List;
 import java.util.Locale;
@@ -30,15 +33,18 @@ public class BookingController {
     private final BookingService bookingService;
     private final CourtRepository courtRepository;
     private final MemberRepository memberRepository;
+    private final CoachService coachService;
 
     public BookingController(
             BookingService bookingService,
             CourtRepository courtRepository,
-            MemberRepository memberRepository) {
+            MemberRepository memberRepository,
+            CoachService coachService) {
 
         this.bookingService = bookingService;
         this.courtRepository = courtRepository;
         this.memberRepository = memberRepository;
+        this.coachService = coachService;
     }
 
     //*** Handles GET requests to /bookings ***//
@@ -79,6 +85,11 @@ public class BookingController {
                 courtRepository.findAll()
         );
 
+        model.addAttribute(
+                "coaches",
+                coachService.getCoaches()
+        );
+
         return "booking/form"; // returns booking/form.html
     }
 
@@ -103,6 +114,11 @@ public class BookingController {
                     memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
             );
 
+            model.addAttribute(
+                    "coaches",
+                    coachService.getCoaches()
+            );
+
             return "booking/form";
         }
 
@@ -124,6 +140,11 @@ public class BookingController {
             model.addAttribute(
                     "members",
                     memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
+            );
+
+            model.addAttribute(
+                    "coaches",
+                    coachService.getCoaches()
             );
 
             return "booking/form";
@@ -160,6 +181,12 @@ public class BookingController {
 
         bookingForm.setMatchType(booking.getMatchType());
 
+        bookingForm.setCoachId(
+                booking.getCoach() != null
+                ? booking.getCoach().getCoachID()
+                        : null
+        );
+
         Long bookingMemberId = booking.getMemberID() != null
                 ? booking.getMemberID().getMemberID()
                 : null;
@@ -190,6 +217,11 @@ public class BookingController {
                 memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
         );
 
+        model.addAttribute(
+                "coaches",
+                coachService.getCoaches()
+        );
+
         return "booking/edit"; // opens booking/edit.html
     }
 
@@ -215,6 +247,11 @@ public class BookingController {
             model.addAttribute(
                     "members",
                     memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
+            );
+
+            model.addAttribute(
+                    "coaches",
+                    coachService.getCoaches()
             );
 
             return "booking/edit";
@@ -243,6 +280,11 @@ public class BookingController {
             model.addAttribute(
                     "members",
                     memberRepository.findByMemberStatusOrderByMemberIDDesc(MemberStatus.ACTIVE)
+            );
+
+            model.addAttribute(
+                    "coaches",
+                    coachService.getCoaches()
             );
 
             return "booking/edit";

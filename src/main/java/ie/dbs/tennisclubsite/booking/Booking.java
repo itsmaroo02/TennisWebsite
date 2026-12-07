@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import ie.dbs.tennisclubsite.coach.Coach;
 
 // Instructs JPA this class represents something stored in a database.
 @Entity
@@ -37,6 +38,10 @@ public class Booking {
     @ManyToOne
     @JoinColumn(name = "member_memberID", nullable = false)
     private Member member;
+
+    @ManyToOne
+    @JoinColumn(name = "coach_coachID")
+    private Coach coach;
 
     @ManyToMany
     @JoinTable(
@@ -93,5 +98,9 @@ public class Booking {
     public String getMatchType() { return matchType; }
 
     public void setMatchType(String matchType) { this.matchType = matchType; }
+
+    public Coach getCoach() { return coach; }
+
+    public void setCoach(Coach coach) { this.coach = coach; }
 
 }

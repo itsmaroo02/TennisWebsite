@@ -42,6 +42,8 @@ public class BookingForm {
 
         private List<Long> playerIds = new ArrayList<>();
 
+        private Long coachId;
+
         public BookingForm() {}
 
         public BookingForm(String bookingType, LocalDate date, LocalTime time, Long courtId, Long memberId) {
@@ -79,4 +81,9 @@ public class BookingForm {
         public String getMatchType() { return matchType; }
 
         public void setMatchType(String matchType) { this.matchType = matchType; }
+
+        public Long getCoachId() { return coachId; }
+
+        public void setCoachId(Long coachId) {this.coachId = coachId; }
+
 }

@@ -82,7 +82,7 @@ awesome/6.7.2/css/all.min.css">
 
         <div class="table-wrapper">
 
-            <table>
+            <table class="booking-table">
                 <thead>
                 <tr>
                     <th>ID</th>
@@ -91,7 +91,7 @@ awesome/6.7.2/css/all.min.css">
                     <th>Time</th>
                     <th>Court</th>
                     <th>Member</th>
-                    <th>Players</th>
+                    <th>Players / Coach</th>
                     <th>Actions</th>
                 </tr>
                 </thead>
@@ -104,8 +104,13 @@ awesome/6.7.2/css/all.min.css">
                         th:text="${booking.bookingID}">
                     </td>
 
-                    <td class="booking-bookingType"
-                        th:text="${booking.bookingType}">
+                    <td>
+                        <strong>
+                            <span th:text="${booking.bookingType}"></span>
+                            <span th:if="${booking.bookingType == 'Match'}">
+                                (<span th:text="${booking.matchType}"></span>)
+                            </span>
+                        </strong>
                     </td>
 
                     <td>
@@ -129,10 +134,27 @@ awesome/6.7.2/css/all.min.css">
                             ? booking.memberID.memberName
                             : 'Not assigned'}">
                     </td>
+
+                    <!-- Display coach or players -->
+
                     <td>
-                        <span th:each="player, status : ${booking.players}">
-                            <span th:text="${player.memberName}"></span><span th:if="${!status.last}">, </span>
+
+                        <span th:if="${booking.bookingType == 'Private Session'}">
+
+                            <b>Coach: </b>
+                            <span th:text="${booking.coach.coachName}"></span>
+
                         </span>
+
+                        <span th:unless="${booking.bookingType == 'Private Session'}">
+
+                            <span th:each="player, status : ${booking.players}">
+                                <span th:text="${player.memberName}"></span><span th:if="${!status.last}">, </span>
+                            </span>
+
+                        </span>
+
+
                     </td>
 
                     <td>
