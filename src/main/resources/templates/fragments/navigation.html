@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <body>
 
 <nav th:fragment="navigation(current)">
 
-    <a th:href="@{/}" th:classappend="${current == 'home'} ? 'active' : ''">
+    <a th:href="@{/}"
+       th:classappend="${current == 'home'} ? 'active' : ''">
         Home
     </a>
 
-    <a th:href="@{/bookings}" th:classappend="${current == 'bookings'} ? 'active' : ''">
+    <a sec:authorize="hasRole('ADMIN')"
+       th:href="@{/bookings}"
+       th:classappend="${current == 'bookings'} ? 'active' : ''">
         Bookings
     </a>
 
-    <a th:href="@{/members}" th:classappend="${current == 'members'} ? 'active' : ''">
+    <a sec:authorize="hasRole('ADMIN')"
+       th:href="@{/members}"
+       th:classappend="${current == 'members'} ? 'active' : ''">
         Members
     </a>
 
-    <a th:href="@{/coaches}" th:classappend="${current == 'coaches'} ? 'active' : ''">
+    <a sec:authorize="hasRole('ADMIN')"
+       th:href="@{/coaches}"
+       th:classappend="${current == 'coaches'} ? 'active' : ''">
         Coaches
     </a>
+
+    <a sec:authorize="!isAuthenticated()"
+       th:href="@{/login}"
+       th:classappend="${current == 'login'} ? 'active' : ''">
+        Login
+    </a>
+
+    <form sec:authorize="hasRole('ADMIN')"
+       th:action="@{/logout}"
+       method="post" class="logout-form">
+
+        <button type="submit"
+                class="logout-button"
+                title="Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+
+    </form>
 
 </nav>
 

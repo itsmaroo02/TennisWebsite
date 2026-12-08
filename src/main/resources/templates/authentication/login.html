@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login</title>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div th:replace="~{fragments/navigation :: navigation('login')}">
+    </div>
+
+    <div class="page-header">
+        <div>
+            <h1>Administrator Login</h1>
+        </div>
+
+        <img src="/images/KTCL.png" alt="Kildare Tennis Club" class="logo">
+    </div>
+
+    <div class="homecard">
+
+        <p>Please log in to manage the tennis club.</p>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="login-field">
+                <label for="username">Username: </label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       required>
+            </div>
+
+            <div class="login-field">
+                <label for="password">Password: </label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+
+        </form>
+
+        <p th:if="${param.error}">
+            Incorrect username or password.
+        </p>
+
+        <p th:if="${param.logout}" id="logout-message">
+            You have been logged out successfully.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    Advanced Web Development - Tennis Club Website
+</div>
+
+<script>
+
+    if (window.location.search.includes("logout")) {
+        window.history.replaceState({}, document.title, "/login")
+    }
+
+</script>
+
+</body>
+</html>
