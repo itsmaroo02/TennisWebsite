@@ -12,6 +12,7 @@ import java.time.LocalTime;
 
 public class BookingApiResponse {
 
+    private Long id;
     private String bookingType;
     private LocalDate date;
     private LocalTime time;
@@ -20,13 +21,18 @@ public class BookingApiResponse {
 
     public BookingApiResponse() {}
 
-    public BookingApiResponse(String bookingType, LocalDate date, LocalTime time, int courtNum, String memberName) {
+    public BookingApiResponse(Long id, String bookingType, LocalDate date, LocalTime time, int courtNum, String memberName) {
+        this.id = id;
         this.bookingType = bookingType;
         this.date = date;
         this.time = time;
         this.courtNum = courtNum;
         this.memberName = memberName;
     }
+
+    public Long getId() { return id; }
+
+    public void setId(Long id) { this.id = id; }
 
     public String getBookingType() { return bookingType; }
 

@@ -1,0 +1,36 @@
+//#####################//
+// ### API TESTING ### //
+//####################//
+
+### Get - Retrieve all bookings
+GET http://localhost:8080/api/bookings
+
+### Get - Retrieve one booking
+GET http://localhost:8080/api/bookings/29
+
+### Create a new booking
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "bookingType": "Practice",
+  "date": "2026-12-25",
+  "time": "12:00:00",
+  "courtId": 2,
+  "memberId": 3
+}
+
+### Update an existing booking (new date)
+PUT http://localhost:8080/api/bookings/29
+Content-Type: application/json
+
+{
+  "bookingType": "Practice",
+  "date": "2026-12-26",
+  "time": "12:00:00",
+  "courtId": 2,
+  "memberId": 3
+}
+
+### Delete a booking
+DELETE http://localhost:8080/api/bookings/29

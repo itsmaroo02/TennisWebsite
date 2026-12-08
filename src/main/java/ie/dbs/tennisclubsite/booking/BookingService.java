@@ -475,6 +475,7 @@ public class BookingService {
             Booking booking) {
 
         return new BookingApiResponse(
+                booking.getBookingID(),
                 booking.getBookingType(),
                 booking.getDate(),
                 booking.getTime(),
