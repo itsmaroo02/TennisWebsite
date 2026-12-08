@@ -142,7 +142,12 @@ awesome/6.7.2/css/all.min.css">
                         <span th:if="${booking.bookingType == 'Private Session'}">
 
                             <b>Coach: </b>
-                            <span th:text="${booking.coach.coachName}"></span>
+                            <span th:if="${booking.coach != null}"
+                                  th:text="${booking.coach.coachName}"></span>
+
+                            <span th:if="${booking.coach == null}">
+                                Not assigned
+                            </span>
 
                         </span>
 

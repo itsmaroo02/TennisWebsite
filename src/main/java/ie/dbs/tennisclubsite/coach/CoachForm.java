@@ -2,7 +2,7 @@ package ie.dbs.tennisclubsite.coach;
 
 import jakarta.validation.constraints.*;
 
-// Holds user info when creating / editing a member
+// Holds user info when creating / editing a coach
 
 public class CoachForm {
 
