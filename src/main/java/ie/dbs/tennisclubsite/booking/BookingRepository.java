@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import ie.dbs.tennisclubsite.coach.Coach;
 
 //*** Communicates with database and retrieves booking records ***//
 
@@ -16,6 +17,8 @@ public interface BookingRepository
     );
 
     boolean existsByMember(Member member);
+
+    boolean existsByCoach(Coach coach);
 
     // Find upcoming bookings
     List<Booking> findByDateGreaterThanOrDateEqualsAndTimeGreaterThanEqualOrderByDateAscTimeAsc(

@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 // Tells spring this class handles website requests
@@ -126,9 +127,23 @@ public class CoachController {
     //*** Handles POST requests to delete a specific coach ***//
     @PostMapping("/{id}/delete")
     public String deleteCoach(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            RedirectAttributes redirectedAttributes) {
 
-        coachService.deleteCoach(id);
+        boolean deleted = coachService.deleteCoach(id);
+
+        if (!deleted) {
+            redirectedAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "This coach cannot be deleted because they are assigned to existing bookings."
+            );
+        }
+        else {
+            redirectedAttributes.addFlashAttribute(
+                    "successMessage",
+                    "Coach deleted successfully!"
+            );
+        }
 
         return "redirect:/coaches";
     }

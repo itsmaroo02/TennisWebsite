@@ -13,9 +13,11 @@ import java.util.List;
 public class CoachService {
 
     private final CoachRepository coachRepository;
+    private final BookingRepository bookingRepository;
 
-    public CoachService(CoachRepository coachRepository) {
+    public CoachService(CoachRepository coachRepository, BookingRepository bookingRepository) {
         this.coachRepository = coachRepository;
+        this.bookingRepository = bookingRepository;
     }
 
     @Transactional(readOnly = true)
@@ -62,11 +64,19 @@ public class CoachService {
     @Transactional
     public boolean deleteCoach(Long id) {
 
-        if (!coachRepository.existsById(id)) {
+        Coach coach = coachRepository.findById(id)
+                .orElse(null);
+
+        if (coach == null) {
             return false;
         }
 
-        coachRepository.deleteById(id);
+        // check whether the coach is attached to any bookings
+        if (bookingRepository.existsByCoach(coach)) {
+            return false;
+        }
+
+        coachRepository.delete(coach);
 
         return true;
     }

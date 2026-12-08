@@ -40,6 +40,18 @@
 
     </div>
 
+    <div th:if="${successMessage}"
+         class= "success-message">
+        <i class="fa-regular fa-circle-check">  </i>
+        <span th:text="${successMessage}"></span>
+    </div>
+
+    <div th:if="${errorMessage}"
+         class= "error-message">
+        <i class="fa-regular fa-circle-xmark">  </i>
+        <span th:text="${errorMessage}"></span>
+    </div>
+
     <div class="card">
         <div class="table-wrapper">
 
