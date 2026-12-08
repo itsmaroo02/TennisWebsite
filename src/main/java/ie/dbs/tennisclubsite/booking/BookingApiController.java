@@ -75,7 +75,7 @@ public class BookingApiController {
             @PathVariable Long id,
             @Valid @RequestBody BookingApiRequest request) {
 
-        if (bookingService.getBookingById(id) == null) {
+        if (bookingService.getBookingApiById(id) == null) {
             return ResponseEntity.notFound().build();
         }
 

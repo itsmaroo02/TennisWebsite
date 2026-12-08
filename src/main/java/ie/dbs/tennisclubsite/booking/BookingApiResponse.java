@@ -7,6 +7,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 //*************** Stores the booking info returned by the API ***************//
 
@@ -18,16 +19,24 @@ public class BookingApiResponse {
     private LocalTime time;
     private int courtNum;
     private String memberName;
+    private String matchType;
+    private List<String> playerNames;
+    private String coachName;
 
     public BookingApiResponse() {}
 
-    public BookingApiResponse(Long id, String bookingType, LocalDate date, LocalTime time, int courtNum, String memberName) {
+    public BookingApiResponse(Long id, String bookingType, LocalDate date, LocalTime time,
+                              int courtNum, String memberName, String matchType,
+                              List<String> playerNames, String coachName) {
         this.id = id;
         this.bookingType = bookingType;
         this.date = date;
         this.time = time;
         this.courtNum = courtNum;
         this.memberName = memberName;
+        this.matchType = matchType;
+        this.playerNames = playerNames;
+        this.coachName = coachName;
     }
 
     public Long getId() { return id; }
@@ -53,4 +62,16 @@ public class BookingApiResponse {
     public String getMemberName() { return memberName; }
 
     public void setMemberName(String memberName) { this.memberName = memberName; }
+
+    public String getMatchType() { return matchType; }
+
+    public void setMatchType(String matchType) { this.matchType = matchType; }
+
+    public List<String> getPlayerNames() { return playerNames; }
+
+    public void setPlayerNames(List<String> playerNames) { this.playerNames = playerNames; }
+
+    public String getCoachName() { return coachName; }
+
+    public void setCoachName(String coachName) { this.coachName = coachName; }
 }

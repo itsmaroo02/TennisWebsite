@@ -396,36 +396,26 @@ public class BookingService {
     public BookingApiResponse createBookingApi(
             BookingApiRequest request) {
 
-        Member member =
-                memberRepository
-                        .findById(request.getMemberId())
-                        .orElse(null);
+        // convert api request into the booking form
+        BookingForm form = new BookingForm();
 
-        if (member == null) {
+        form.setBookingType(request.getBookingType());
+        form.setMatchType(request.getMatchType());
+        form.setDate(request.getDate());
+        form.setTime(request.getTime());
+        form.setCourtId(request.getCourtId());
+        form.setMemberId(request.getMemberId());
+        form.setPlayerIds(request.getPlayerIds());
+        form.setCoachId(request.getCoachId());
+
+        // use existing booking creation rules
+        Booking booking = createBooking(form);
+
+        if (booking == null) {
             return null;
         }
 
-        Court court =
-                courtRepository
-                        .findById(request.getCourtId())
-                        .orElse(null);
-
-        if (court == null) {
-            return null;
-        }
-
-        Booking booking = new Booking(
-                request.getBookingType(),
-                request.getDate(),
-                request.getTime(),
-                court,
-                member
-        );
-
-        Booking savedBooking =
-                bookingRepository.save(booking);
-
-        return toApiResponse(savedBooking);
+        return toApiResponse(booking);
     }
 
     //*** Handles updating a booking through the API ***//
@@ -433,46 +423,43 @@ public class BookingService {
             Long id,
             BookingApiRequest request) {
 
-        Booking booking =
-                bookingRepository.findById(id).orElse(null);
+        // convert api request into the booking form
+        BookingForm form = new BookingForm();
+
+        form.setBookingType(request.getBookingType());
+        form.setMatchType(request.getMatchType());
+        form.setDate(request.getDate());
+        form.setTime(request.getTime());
+        form.setCourtId(request.getCourtId());
+        form.setMemberId(request.getMemberId());
+        form.setPlayerIds(request.getPlayerIds());
+        form.setCoachId(request.getCoachId());
+
+        // use existing booking update rules
+        Booking booking = updateBooking(id, form);
 
         if (booking == null) {
             return null;
         }
 
-        Member member =
-                memberRepository
-                        .findById(request.getMemberId())
-                        .orElse(null);
-
-        if (member == null) {
-            return null;
-        }
-
-        Court court =
-                courtRepository
-                        .findById(request.getCourtId())
-                        .orElse(null);
-
-        if (court == null) {
-            return null;
-        }
-
-        booking.setBookingType(request.getBookingType());
-        booking.setDate(request.getDate());
-        booking.setTime(request.getTime());
-        booking.setCourtID(court);
-        booking.setMemberID(member);
-
-        Booking savedBooking =
-                bookingRepository.save(booking);
-
-        return toApiResponse(savedBooking);
+        return toApiResponse(booking);
     }
 
     //*** Converts a booking entity into a BookingAPIResponse ***//
     private BookingApiResponse toApiResponse(
             Booking booking) {
+
+        // Get the names of the players
+        List<String> playerNames = booking.getPlayers().stream()
+                .map(Member::getMemberName)
+                .toList();
+
+        // Get the coaches name
+        String coachName = null;
+
+        if (booking.getCoach() != null) {
+            coachName = booking.getCoach().getCoachName();
+        }
 
         return new BookingApiResponse(
                 booking.getBookingID(),
@@ -480,7 +467,10 @@ public class BookingService {
                 booking.getDate(),
                 booking.getTime(),
                 booking.getCourtID().getCourtNum(),
-                booking.getMemberID().getMemberName()
+                booking.getMemberID().getMemberName(),
+                booking.getMatchType(),
+                playerNames,
+                coachName
         );
     }
 }

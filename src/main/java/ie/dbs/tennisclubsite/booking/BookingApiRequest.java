@@ -2,9 +2,10 @@ package ie.dbs.tennisclubsite.booking;
 
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
+import java.util.ArrayList;
 
 //*************** Stores booking information from API requests ***************//
 
@@ -34,6 +35,12 @@ public class BookingApiRequest {
             message = "A member must be selected for the booking receipt!"
     )
     private Long memberId;
+
+    private String matchType;
+
+    private List<Long> playerIds = new ArrayList<>();
+
+    private Long coachId;
 
     public BookingApiRequest() {
     }
@@ -65,4 +72,17 @@ public class BookingApiRequest {
     public Long getMemberId() { return memberId; }
 
     public void setMemberId(Long memberId) { this.memberId = memberId; }
+
+    public String getMatchType() { return matchType; }
+
+    public void setMatchType(String matchType) { this.matchType = matchType; }
+
+    public List<Long> getPlayerIds() { return playerIds; }
+
+    public void setPlayerIds(List<Long> playerIds) { this.playerIds = playerIds; }
+
+    public Long getCoachId() { return coachId; }
+
+    public void setCoachId(Long coachId) { this.coachId = coachId; }
+
 }

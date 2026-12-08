@@ -7,7 +7,7 @@ GET http://localhost:8080/api/bookings
 
 
 ### Get - Retrieve one booking
-GET http://localhost:8080/api/bookings/29
+GET http://localhost:8080/api/bookings/30
 
 
 ### Create a new booking
@@ -19,7 +19,37 @@ Content-Type: application/json
   "date": "2026-12-25",
   "time": "12:00:00",
   "courtId": 2,
-  "memberId": 3
+  "memberId": 3,
+  "playerIds": []
+}
+
+
+### Create a singles match
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "bookingType": "Match",
+  "matchType": "Singles",
+  "date": "2026-12-27",
+  "time": "14:00:00",
+  "courtId": 2,
+  "memberId": 3,
+  "playerIds": [3, 1]
+}
+
+
+### Create a private session
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "bookingType": "Private Session",
+  "date": "2026-12-27",
+  "time": "15:00:00",
+  "courtId": 3,
+  "memberId": 2,
+  "coachId": 2
 }
 
 
@@ -36,8 +66,36 @@ Content-Type: application/json
 }
 
 
+### Update an existing practice booking
+PUT http://localhost:8080/api/bookings/30
+Content-Type: application/json
+
+{
+  "bookingType": "Practice",
+  "date": "2026-12-30",
+  "time": "16:00:00",
+  "courtId": 2,
+  "memberId": 1,
+  "playerIds": []
+}
+
+
+### Update an existing private session
+PUT http://localhost:8080/api/bookings/32
+Content-Type: application/json
+
+{
+  "bookingType": "Private Session",
+  "date": "2026-12-29",
+  "time": "16:00:00",
+  "courtId": 2,
+  "memberId": 1,
+  "coachId": 2
+}
+
+
 ### Delete a booking
-DELETE http://localhost:8080/api/bookings/29
+DELETE http://localhost:8080/api/bookings/31
 
 
 ### Validation test 1 - (booking date is past)
@@ -61,5 +119,18 @@ Content-Type: application/json
   "bookingType": "Practice",
   "date": "2026-12-20",
   "time": "12:00:00",
+  "memberId": 1
+}
+
+
+### Validation Test 3 - (private session missing coach)
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "bookingType": "Private Session",
+  "date": "2026-12-29",
+  "time": "12:00:00",
+  "courtId": 4,
   "memberId": 1
 }
