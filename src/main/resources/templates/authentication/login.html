@@ -15,21 +15,22 @@
 
 <body>
 
+<div class="page-header">
+    <div>
+        <h1>Administrator Login</h1>
+    </div>
+
+    <img src="/images/new-header-logo.png" alt="Kildare Tennis Club" class="logo">
+</div>
+
+<div th:replace="~{fragments/navigation :: navigation('login')}">
+</div>
+
 <div class="container">
 
-    <div th:replace="~{fragments/navigation :: navigation('login')}">
-    </div>
+    <div class="homecard login-card">
 
-    <div class="page-header">
-        <div>
-            <h1>Administrator Login</h1>
-        </div>
-
-        <img src="/images/KTCL.png" alt="Kildare Tennis Club" class="logo">
-    </div>
-
-    <div class="homecard">
-
+        <h2>Login</h2>
         <p>Please log in to manage the tennis club.</p>
 
         <form th:action="@{/login}" method="post">
@@ -50,13 +51,13 @@
                        required>
             </div>
 
+            <p th:if="${param.error}" id="login-error">
+                Incorrect username or password.
+            </p>
+
             <button type="submit" class="btn btn-primary">Login</button>
 
         </form>
-
-        <p th:if="${param.error}">
-            Incorrect username or password.
-        </p>
 
         <p th:if="${param.logout}" id="logout-message">
             You have been logged out successfully.

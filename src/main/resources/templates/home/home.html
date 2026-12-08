@@ -16,30 +16,45 @@
 
 <body>
 
+<div class="page-header">
+
+    <div>
+        <h1>Tennis Management Website</h1>
+        <p class="subtitle">Club Management System</p>
+    </div>
+
+    <img src="/images/new-header-logo.png"
+         alt="Kildare Tennis Club"
+         class="logo">
+
+</div>
+
+<div th:replace=
+             "~{fragments/navigation :: navigation('home')}">
+</div>
+
 <div class="container">
 
-    <div th:replace=
-                 "~{fragments/navigation :: navigation('home')}">
-    </div>
-
-    <div class="page-header">
-
-        <div>
-            <h1>Tennis Management Website</h1>
-        </div>
-
-        <img src="/images/KTCL.png" alt="Kildare Tennis Club" class="logo">
-
-        <div>
-            <h1>Manage Your Club</h1>
-        </div>
-
-    </div>
-
     <div class="homecard">
-        <p>
+        <h2>
             Welcome to your club's homepage!
+        </h2>
+
+        <p class="subtitle">
+            Sometimes great tennis, always good company and a place for everyone.
         </p>
+    </div>
+
+    <div class="home-images">
+
+        <img src="/images/man_playing.jpg" alt="Member enjoying a game of tennis">
+
+        <img src="/images/tennis_friends.jpg" alt="Friends laughing on the courts">
+
+        <img src="/images/man_serving.jpg" alt="Member serving match point">
+
+        <img src="/images/womens_doubles.jpg" alt="Women's doubles competition">
+
     </div>
 
 </div>

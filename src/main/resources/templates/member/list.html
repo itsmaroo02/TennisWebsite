@@ -17,50 +17,52 @@
 
 <body>
 
+<div class="page-header">
+
+    <div>
+        <h1>Members</h1>
+        <p class="subtitle">
+            Manage your members.
+        </p>
+    </div>
+
+    <img src="/images/new-header-logo.png" alt="Kildare Tennis Club" class="logo">
+
+</div>
+
 <div th:replace=
              "~{fragments/navigation :: navigation('members')}">
 </div>
 
 <div class="container">
 
-    <div class="page-header">
+    <!-- Member Status Filter / new member button -->
+    <div class="list-toolbar">
+        <div class="member-filter">
 
-        <div>
-            <h1>Members</h1>
-            <p class="subtitle">
-                Manage your members.
-            </p>
+            <span class="filter-label">Filter members:</span>
+
+            <div class="filter-options">
+                <a th:href="@{/members}"
+                   th:classappend="${selectedStatus == 'ALL'} ? ' filter-selected' : ''">
+                    All
+                </a>
+
+                <a th:href="@{/members(status='ACTIVE')}"
+                   th:classappend="${selectedStatus == 'ACTIVE'} ? ' filter-selected' : ''">
+                    Active
+                </a>
+
+                <a th:href="@{/members(status='INACTIVE')}"
+                   th:classappend="${selectedStatus == 'INACTIVE'} ? ' filter-selected' : ''">
+                    Inactive
+                </a>
+            </div>
         </div>
-
-        <img src="/images/KTCL.png" alt="Kildare Tennis Club" class="logo">
 
         <a th:href="@{/members/new}" class="btn btn-primary">
             <i class="fa-solid fa-person-circle-plus"></i>  Add Member
         </a>
-
-    </div>
-
-    <!-- Member Status Filter -->
-    <div class="member-filter">
-
-        <span class="filter-label">Filter members:</span>
-
-        <div class="filter-options">
-            <a th:href="@{/members}"
-               th:classappend="${selectedStatus == 'ALL'} ? ' filter-selected' : ''">
-                All
-            </a>
-
-            <a th:href="@{/members(status='ACTIVE')}"
-               th:classappend="${selectedStatus == 'ACTIVE'} ? ' filter-selected' : ''">
-                Active
-            </a>
-
-            <a th:href="@{/members(status='INACTIVE')}"
-               th:classappend="${selectedStatus == 'INACTIVE'} ? ' filter-selected' : ''">
-                Inactive
-            </a>
-        </div>
 
     </div>
 

@@ -19,17 +19,21 @@ body {
 }
 
 .page-header {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 24px 0;
-    margin-bottom: 28px;
+    justify-content: center;
+    gap: 35px;
+    padding: 24px;
+    margin: -40px -24px 0;
+    text-align: left;
+    background: #89986D;
 }
 
-.page-header > :last-child {
-    justify-self: end;
+.page-header h1,
+.page-header .subtitle {
+    color: #1F2A14;
 }
+
 
 h1 {
     margin: 0;
@@ -45,7 +49,7 @@ h1 {
 
 .logo {
     display: block;
-    width: 200px;
+    width: 140px;
     max-width: 100%;
     height: auto;
     margin: 0;
@@ -61,6 +65,10 @@ h1 {
     margin: 0 auto;
 }
 
+.form-page {
+    margin-top: 30px;
+}
+
 .homecard {
     background: #F6F0D7;
     border: 1px solid #F6F0D7;
@@ -69,7 +77,8 @@ h1 {
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
     overflow: hidden;
     margin: 0 auto;
-    max-width: 600px;
+    width: 100%;
+    max-width: none;
     text-align: center;
 }
 
@@ -77,6 +86,22 @@ h1 {
 
 .login-form {
     margin-top: 25px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.login-card h2 {
+    margin-bottom: 5px;
+}
+
+.login-card p {
+    margin-top: 0;
+    margin-bottom: 28px;
+    font-size: 14px;
 }
 
 .login-field {
@@ -92,13 +117,13 @@ h1 {
 
 .logout-form {
     position: absolute;
-    right: 8px;
     top: 50%;
     transform: translateY(-50%);
+    right: max(24px, calc((100% - 1100px) / 2));
 }
 
 .logout-button {
-    background: none;
+    background: #C5D89D;
     border: none;
     color: #dc2626;
     padding: 9px 15px;
@@ -111,6 +136,39 @@ h1 {
     color: #922B21;
 }
 
+#logout-message {
+    margin-top: 25px;
+}
+
+#login-error {
+    margin-top: 25px;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Homepage images */
+
+.home-images {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.home-images img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease;
+}
+
+.home-images img:hover {
+    transform: translateY(-4px);
+}
+
 /* Navigation */
 
 nav {
@@ -119,19 +177,18 @@ nav {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    max-width: 1100px;
-    margin: 0 auto 24px;
-    padding: 8px;
-    background: #F6F0D7;
-    border: 1px solid #F6F0D7;
-    border-radius: 12px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    background: #5F6F45;
+    padding: 12px 24px;
+    margin: 0 -24px 28px;
+    box-shadow: 0 3px 8px rgba(31, 42, 20, 0.18);
+    border-bottom: 0.5px solid #4F5E39;
+    border-top: 0.5px solid #4F5E39;
 }
 
 nav a {
     padding: 9px 18px;
     border-radius: 7px;
-    color: #4F5E39;
+    color: white;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
@@ -139,8 +196,8 @@ nav a {
 }
 
 nav a:hover {
-    background: #C9D3B0;
-    color: #1F2A14;
+    background: #89986D;
+    color: #FFFFFF;
     transform: translateY(-1px);
 }
 
@@ -152,12 +209,12 @@ nav a:focus-visible {
 /* Current Page */
 
 nav a.active {
-    background: #5F6F45;
+    background: #89986D;
     color: white;
 }
 
 nav a.active:hover {
-    background: #4F5E39;
+    background: #89986D;
     color: white;
 }
 
@@ -381,6 +438,17 @@ tbody tr:last-child td {
 
 tbody tr:hover {
     background: #F9F4E0;
+}
+
+.list-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.list-toolbar .booking-filter {
+    margin-bottom: 0;
 }
 
 .booking-bookingType,

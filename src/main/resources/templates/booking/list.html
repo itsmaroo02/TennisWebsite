@@ -19,51 +19,55 @@ awesome/6.7.2/css/all.min.css">
 
 <body>
 
+<div class="page-header">
+
+    <div>
+        <h1>Bookings</h1>
+        <p class="subtitle">
+            Manage your bookings.
+        </p>
+    </div>
+
+    <img src="/images/new-header-logo.png" alt="Kildare Tennis Club" class="logo">
+
+</div>
+
 <div th:replace=
              "~{fragments/navigation :: navigation('bookings')}">
 </div>
 
 <div class="container">
 
-    <div class="page-header">
+    <!-- booking filters / add booking button -->
+    <div class="list-toolbar">
 
-        <div>
-            <h1>Bookings</h1>
-            <p class="subtitle">
-                Manage your bookings.
-            </p>
+        <div class="booking-filter">
+
+            <span class="filter-label">Filter Bookings:</span>
+
+            <div class="filter-options">
+
+                <a th:href="@{/bookings(filter='UPCOMING')}"
+                   th:classappend="${selectedFilter == 'UPCOMING'} ? ' filter-selected ' : ''">
+                    Upcoming
+                </a>
+
+                <a th:href="@{/bookings(filter='PAST')}"
+                   th:classappend="${selectedFilter == 'PAST'} ? ' filter-selected ' : ''">
+                    Past
+                </a>
+
+                <a th:href="@{/bookings(filter='ALL')}"
+                   th:classappend="${selectedFilter == 'ALL'} ? ' filter-selected ' : ''">
+                    All
+                </a>
+            </div>
         </div>
-
-        <img src="/images/KTCL.png" alt="Kildare Tennis Club" class="logo">
 
         <a th:href="@{/bookings/new}" class="btn btn-primary">
             <i class="fa-solid fa-circle-plus"></i> Add Booking
         </a>
 
-    </div>
-
-    <!-- booking filters -->
-    <div class="booking-filter">
-
-        <span class="filter-label">Filter Bookings:</span>
-
-        <div class="filter-options">
-
-            <a th:href="@{/bookings(filter='UPCOMING')}"
-               th:classappend="${selectedFilter == 'UPCOMING'} ? ' filter-selected ' : ''">
-                Upcoming
-            </a>
-
-            <a th:href="@{/bookings(filter='PAST')}"
-               th:classappend="${selectedFilter == 'PAST'} ? ' filter-selected ' : ''">
-                Past
-            </a>
-
-            <a th:href="@{/bookings(filter='ALL')}"
-               th:classappend="${selectedFilter == 'ALL'} ? ' filter-selected ' : ''">
-                All
-            </a>
-        </div>
     </div>
 
     <div th:if="${successMessage}"
