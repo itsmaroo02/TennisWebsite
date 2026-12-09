@@ -23,7 +23,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 35px;
-    padding: 24px;
+    padding: 12px;
     margin: -40px -24px 0;
     text-align: left;
     background: #89986D;
@@ -32,6 +32,10 @@ body {
 .page-header h1,
 .page-header .subtitle {
     color: #1F2A14;
+}
+
+.page-header.form {
+    border-bottom: 12px solid #5F6F45;
 }
 
 

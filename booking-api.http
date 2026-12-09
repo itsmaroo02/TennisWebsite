@@ -2,6 +2,20 @@
 // ### API TESTING ### //
 //####################//
 
+### Get - Login page
+GET http://localhost:8080/login
+
+// extracts tne token from the login page and stores is in variable csrf
+> {%
+ client.global.set("csrf", response.body.match(/name="_csrf"\s+value="([^"]+)"/)[1]);
+ %}
+
+### Login as admin
+POST http://localhost:8080/login
+Content-Type: application/x-www-form-urlencoded
+
+username=admin&password=tennisAdmin&_csrf={{csrf}}
+
 ### Get - Retrieve all bookings
 GET http://localhost:8080/api/bookings
 
@@ -13,13 +27,14 @@ GET http://localhost:8080/api/bookings/30
 ### Create a new booking
 POST http://localhost:8080/api/bookings
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 {
   "bookingType": "Practice",
   "date": "2026-12-25",
-  "time": "12:00:00",
-  "courtId": 2,
-  "memberId": 3,
+  "time": "15:00:00",
+  "courtId": 5,
+  "memberId": 18,
   "playerIds": []
 }
 
@@ -27,48 +42,52 @@ Content-Type: application/json
 ### Create a singles match
 POST http://localhost:8080/api/bookings
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 {
   "bookingType": "Match",
   "matchType": "Singles",
   "date": "2026-12-27",
   "time": "14:00:00",
-  "courtId": 2,
-  "memberId": 3,
-  "playerIds": [3, 1]
+  "courtId": 1,
+  "memberId": 18,
+  "playerIds": [18, 1]
 }
 
 
 ### Create a private session
 POST http://localhost:8080/api/bookings
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 {
   "bookingType": "Private Session",
   "date": "2026-12-27",
   "time": "15:00:00",
   "courtId": 3,
-  "memberId": 2,
+  "memberId": 8,
   "coachId": 2
 }
 
 
 ### Update an existing booking (new date)
-PUT http://localhost:8080/api/bookings/29
+PUT http://localhost:8080/api/bookings/40
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 {
   "bookingType": "Practice",
-  "date": "2026-12-26",
-  "time": "12:00:00",
+  "date": "2026-12-18",
+  "time": "15:00:00",
   "courtId": 2,
-  "memberId": 3
+  "memberId": 4
 }
 
 
 ### Update an existing practice booking
-PUT http://localhost:8080/api/bookings/30
+PUT http://localhost:8080/api/bookings/40
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 {
   "bookingType": "Practice",
@@ -83,6 +102,7 @@ Content-Type: application/json
 ### Update an existing private session
 PUT http://localhost:8080/api/bookings/32
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 {
   "bookingType": "Private Session",
@@ -96,11 +116,13 @@ Content-Type: application/json
 
 ### Delete a booking
 DELETE http://localhost:8080/api/bookings/31
+X-CSRF-TOKEN: {{csrf}}
 
 
 ### Validation test 1 - (booking date is past)
 POST http://localhost:8080/api/bookings
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 {
   "bookingType": "Practice",
@@ -114,6 +136,7 @@ Content-Type: application/json
 ### Validation Test 2 - (missing required field)
 POST http://localhost:8080/api/bookings
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 {
   "bookingType": "Practice",
@@ -126,6 +149,7 @@ Content-Type: application/json
 ### Validation Test 3 - (private session missing coach)
 POST http://localhost:8080/api/bookings
 Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
 
 {
   "bookingType": "Private Session",
