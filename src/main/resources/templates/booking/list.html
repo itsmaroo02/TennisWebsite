@@ -167,7 +167,8 @@ awesome/6.7.2/css/all.min.css">
                     </td>
 
                     <td>
-                        <div class="actions">
+                        <div class="actions"
+                             th:if="${booking.date != null and !booking.date.isBefore(T(java.time.LocalDate).now())}">
 
                             <a class="btn btn-edit"
                                th:href="@{/bookings/{id}/edit(id=${booking.bookingID})}">
