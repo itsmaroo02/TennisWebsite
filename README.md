@@ -11,7 +11,7 @@ The aim of this website is to provide tennis club administrators with a way to m
 members, and coaches. Admins can view, add, edit and delete records through the website. 
 
 The website also includes a public homepage where visitors can learn about the club, along with a login page 
-for admin. Only admins can access the management features and make changes.
+for admins. Only admins can access the management features and make changes.
 
 
 ## Technologies Used
@@ -68,8 +68,9 @@ This website uses a PostgreSQL database called tennis_club_site.
 Instructions to set up the database: 
 1. Install and open PostgreSQL.
 2. Create a database called tennis_club_site.
-3. If necessary, update the username and password in application.yaml.
-4. Make sure the ADMIN_PASSWORD environment variable is configured before starting the application.
+3. Configure the following environment variables in IntelliJ:
+- DB_PASSWORD: your PostgreSQL database password.
+- ADMIN_PASSWORD: your chosen administrator password.
 
 Hibernate is used to automatically create and update the database when the application starts.
 
@@ -78,8 +79,9 @@ Hibernate is used to automatically create and update the database when the appli
 The initial administrator account is automatically created when the application starts,
 if one doesn't already exist.
 
-The default admin username is admin. The initial password is set using the ADMIN_PASSWORD
-environment variable. This can be configured through Menu -> Run -> Edit Configurations.
+The default admin username is admin. 
+The initial password is set using the ADMIN_PASSWORD environment variable. 
+This can be configured through Menu -> Run -> Edit Configurations.
 
 Changing the environment variable after the account has been created won't change the existing password.
 
@@ -88,8 +90,10 @@ Changing the environment variable after the account has been created won't chang
 
 1. Open the project in IntelliJ IDEA.
 2. Make sure the database has been created in PostgreSQL.
-3. Configure the required fields in application.yaml.
-4. Set the ADMIN_PASSWORD environment variable in the run configurations to your chosen initial administrator password. It should look something like this: ADMIN_PASSWORD=your_password.
+3. Configure the required fields in application.yaml if necessary.
+4. Configure the following environment variables: 
+- DB_PASSWORD=your_postgres_password
+- ADMIN_PASSWORD=your_admin_password
 5. Allow Maven to download and install the project dependencies required by the application. 
 6. Run the TennisClubSiteApplication main class.
 7. Open your browser and navigate to http://localhost:8080.
